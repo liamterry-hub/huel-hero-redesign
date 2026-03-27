@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huel — Goal-Led Hero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Suisse Intl', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      background: #111;
+      margin: 0;
+    }
+
+    /* ── Nav ─────────────────────────────────────────────── */
+
+    /* ── Ticker ──────────────────────────────────────────── */
+    .ticker-bar {
+      background: #0c0c0d;
+      height: 56px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 72px;
+      white-space: nowrap;
+      animation: ticker-scroll 28s linear infinite;
+      will-change: transform;
+    }
+    .ticker-bar:hover .ticker-track { animation-play-state: paused; }
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .ticker-item svg { display: block; flex-shrink: 0; }
+    .ticker-text {
+      font-family: 'Suisse Intl Mono', monospace;
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 400;
+      color: #fff;
+      letter-spacing: 0;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* ── Hero ─────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 600px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Backgrounds — fill the entire hero including behind the strip */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity .8s ease;
+    }
+    .hero-bg.active { opacity: 1; }
+
+    .hero-bg-0 { background: url('bg-0-manage-weight.jpg') center / cover no-repeat; }
+    .hero-bg-1 { background: url('bg-1-high-protein.jpg') center / cover no-repeat; }
+    .hero-bg-2 { background: url('bg-2-healthy-habits.jpg') center / cover no-repeat; }
+    .hero-bg-3 { background: url('bg-3-on-the-go.jpg') center / cover no-repeat; }
+
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 57px;
+      padding: 0 40px;
+      background: #fff;
+      position: relative;
+      z-index: 20;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-logo svg { display: block; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 12px;
+      height: 57px;
+      font-family: Inter, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0c0c10;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 12px; right: 12px;
+      height: 2px;
+      background: #0c0c10;
+    }
+    .nav-link svg { flex-shrink: 0; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-quiz {
+      display: inline-flex;
+      align-items: center;
+      background: #0c0c10;
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      padding: 11px 24px;
+      font-family: Inter, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-icons svg { display: block; cursor: pointer; }
+
+    /* ── Hero copy — fills remaining space ────────────── */
+    .hero-copy {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 64px 144px 0;
+      max-width: 100%;
+    }
+
+    .trustpilot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 20px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 20px;
+      padding: 6px 14px;
+      width: fit-content;
+    }
+    .tp-label  { font-size: 13px; font-weight: 700; color: #fff; }
+    .tp-score  { font-size: 13px; color: rgba(255,255,255,.65); }
+    .tp-star {
+      width: 18px; height: 18px;
+      background: #00b67a;
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tp-star svg { width: 11px; height: 11px; fill: #fff; }
+    .tp-brand { font-size: 13px; font-weight: 700; color: #fff; }
+
+    h1 {
+      font-family: 'Suisse Intl', sans-serif;
+      font-size: 60px;
+      font-weight: 600;
+      line-height: 67.2px;
+      letter-spacing: -1.2px;
+      color: #fff;
+      text-shadow: 0 2px 24px rgba(0,0,0,.2);
+      margin-bottom: 0;
+    }
+    h1 em {
+      font-family: 'Suisse Works', serif;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    /* Text block — headline + prop, gap 24px between them */
+    .hero-text-block {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    /* Value prop — updates per goal */
+    .hero-prop {
+      font-family: 'Suisse Intl', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 22.4px;
+      letter-spacing: 0;
+      color: rgba(255,255,255,.85);
+      margin-bottom: 0;
+      max-width: 420px;
+      text-shadow: 0 1px 8px rgba(0,0,0,.2);
+    }
+
+    /* CTA — updates per goal */
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      color: #0c0c0d;
+      border: none;
+      height: 56px;
+      padding: 0 32px;
+      border-radius: 999px;
+      font-family: 'Suisse Intl', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 15px;
+      letter-spacing: 0;
+      cursor: pointer;
+      width: fit-content;
+      transition: opacity .15s;
+    }
+    .hero-cta:hover { opacity: .9; }
+
+    /* Fade transition for headline, prop + cta */
+    h1, .hero-prop, .hero-cta {
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .copy-fading h1,
+    .copy-fading .hero-prop,
+    .copy-fading .hero-cta {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* ── Mission strip — fully transparent, sits on image ── */
+    .mission-strip {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      height: 89px;
+      padding: 0 144px 24px;
+      align-items: start;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(0,0,0,0.01);
+    }
+
+    .mission {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      cursor: pointer;
+    }
+
+    /* Timer bar */
+    .mission-timer {
+      height: 2px;
+      background: rgba(255,255,255,.18);
+      flex-shrink: 0;
+    }
+    .mission-timer-fill {
+      height: 100%;
+      background: #fff;
+      width: 0%;
+    }
+    .mission.active .mission-timer-fill {
+      animation: timer-run var(--dur, 6s) linear forwards;
+    }
+    @keyframes timer-run {
+      from { width: 0%; }
+      to   { width: 100%; }
+    }
+
+    /* Text block — num + title + sub with gap 4px */
+    .mission-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Mission number */
+    .mission-num {
+      font-family: 'Suisse Intl', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,.35);
+      letter-spacing: 0.96px;
+      line-height: 12px;
+      transition: color .25s;
+      user-select: none;
+    }
+    .mission.active .mission-num { color: rgba(255,255,255,.6); }
+
+    /* Mission title */
+    .mission-title {
+      font-family: 'Suisse Intl', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(255,255,255,.35);
+      letter-spacing: 0;
+      line-height: 22.4px;
+      transition: color .25s;
+      user-select: none;
+    }
+    .mission.active .mission-title {
+      color: #fff;
+    }
+
+    /* Subline — visible only on active tab */
+    .mission-sub {
+      font-family: 'Suisse Intl', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255,255,255,.55);
+      letter-spacing: 0;
+      line-height: 16.8px;
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity .25s ease .05s, transform .25s ease .05s;
+      pointer-events: none;
+      user-select: none;
+    }
+    .mission.active .mission-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Hamburger — mobile only ──────────────────────── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .nav-hamburger span {
+      display: block;
+      height: 2px;
+      background: #0c0c10;
+      border-radius: 1px;
+    }
+
+    /* ── Hero spacer — reserves image area on mobile ─── */
+    .hero-spacer { display: none; flex-shrink: 0; }
+
+    /* ── Mobile strip elements ────────────────────────── */
+    .mobile-strip-timer {
+      display: none;
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: rgba(255,255,255,.18);
+    }
+    .mobile-strip-timer-fill {
+      height: 100%;
+      background: #fff;
+      width: 0%;
+    }
+    .mobile-strip-timer-fill.animating {
+      animation: timer-run var(--dur, 6s) linear forwards;
+    }
+    .mission-nav-row {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+    }
+    .mission-nav-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .mobile-mission-name {
+      font-family: 'Suisse Intl', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
+      line-height: 22.4px;
+    }
+    .mobile-mission-sub {
+      font-family: 'Suisse Intl', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255,255,255,.55);
+      line-height: 16.8px;
+    }
+    .mission-nav-buttons {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .mission-nav-btn {
+      width: 32px;
+      height: 32px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .mission-nav-btn svg { display: block; }
+
+    /* ── MOBILE ≤768px ────────────────────────────────── */
+    @media (max-width: 768px) {
+
+      /* Nav */
+      nav { padding: 0 20px; position: relative; }
+      .nav-hamburger { display: flex; }
+      .nav-logo { position: absolute; left: 50%; transform: translateX(-50%); }
+      .nav-links { display: none; }
+      .nav-quiz { display: none; }
+      .nav-icon-help { display: none !important; }
+      .nav-right { gap: 20px; }
+      .nav-icons { gap: 20px; }
+
+      /* Hero */
+      .hero { height: 600px; }
+      .hero-bg-0 { background-image: url('bg-0-manage-weight-mobile.png'); }
+      .hero-bg-1 { background-image: url('bg-1-high-protein-mobile.png'); }
+      .hero-bg-2 { background-image: url('bg-2-healthy-habits-mobile.png'); }
+      .hero-bg-3 { background-image: url('bg-3-on-the-go-mobile.png'); }
+      .hero-spacer { display: none; }
+      .hero-copy {
+        padding: 40px 24px 0;
+        flex: 1;
+      }
+      h1 {
+        font-size: 38px;
+        line-height: 42.56px;
+        letter-spacing: -0.76px;
+      }
+      .hero-prop {
+        font-size: 18px;
+        line-height: 25.2px;
+        max-width: none;
+      }
+      .hero-text-block { gap: 12px; margin-bottom: 24px; }
+      .hero-cta { width: fit-content; }
+
+      /* Mission strip — single item + arrows */
+      .mission-strip {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        height: 89px;
+        padding: 0 0 24px;
+        gap: 0;
+        position: relative;
+        grid-template-columns: unset;
+      }
+      .mission { display: none !important; }
+      .mobile-strip-timer { display: block; }
+      .mission-nav-row {
+        display: flex;
+        padding: 0 24px;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Ticker bar -->
+<div class="ticker-bar">
+  <div class="ticker-track">
+    <div class="ticker-item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.9873 0.974609C15.3462 0.97471 15.6367 1.26608 15.6367 1.625V8.36035H22.373C22.7318 8.36052 23.0233 8.65202 23.0234 9.01074V14.9873C23.0233 15.3461 22.7318 15.6365 22.373 15.6367H15.6133V22.376C15.613 22.7345 15.3224 23.025 14.9639 23.0254H9.03516C8.67636 23.0254 8.38507 22.7347 8.38477 22.376V15.6143H1.625C1.26614 15.6143 0.974817 15.3227 0.974609 14.9639V9.03516C0.974609 8.67617 1.26601 8.38477 1.625 8.38477H8.36035V1.625C8.36035 1.26604 8.65179 0.97465 9.01074 0.974609H14.9873ZM2.27539 14.3135H9.03516C9.39386 14.3138 9.68457 14.6051 9.68457 14.9639V21.7256H14.3135V9.68555H2.27539V14.3135ZM15.6377 14.3369H21.7236V9.66113H15.6377V14.3369ZM9.66113 8.36133H14.3369V2.27539H9.66113V8.36133Z" fill="white"/></svg>
+      <span class="ticker-text">New Huel+ Loyalty Programme</span>
+    </div>
+    <div class="ticker-item">
+      <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 13.0663C14.7614 13.0663 17 10.8164 17 8.04087C17 5.26537 14.7614 3.01538 12 3.01538C9.23858 3.01538 7 5.26537 7 8.04087C7 10.8164 9.23858 13.0663 12 13.0663ZM12 13.0663C14.1217 13.0663 16.1566 13.9135 17.6569 15.4214C19.1571 16.9294 20 18.9746 20 21.1071M12 13.0663C9.87827 13.0663 7.84344 13.9135 6.34315 15.4214C4.84285 16.9294 4 18.9746 4 21.1071" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="ticker-text">Give £15, Get £15</span>
+    </div>
+    <div class="ticker-item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 18V6C14 5.46957 13.7893 4.96086 13.4142 4.58579C13.0391 4.21071 12.5304 4 12 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V17C2 17.2652 2.10536 17.5196 2.29289 17.7071C2.48043 17.8946 2.73478 18 3 18H5M5 18C5 19.1046 5.89543 20 7 20C8.10457 20 9 19.1046 9 18M5 18C5 16.8954 5.89543 16 7 16C8.10457 16 9 16.8954 9 18M15 18H9M15 18C15 19.1046 15.8954 20 17 20C18.1046 20 19 19.1046 19 18M15 18C15 16.8954 15.8954 16 17 16C18.1046 16 19 16.8954 19 18M19 18H21C21.2652 18 21.5196 17.8946 21.7071 17.7071C21.8946 17.5196 22 17.2652 22 17V13.35C21.9996 13.1231 21.922 12.903 21.78 12.726L18.3 8.376C18.2065 8.25888 18.0878 8.16428 17.9528 8.0992C17.8178 8.03412 17.6699 8.00021 17.52 8H14" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="ticker-text">Free express delivery on orders £45+</span>
+    </div>
+    <div class="ticker-item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 9H9.01M15 9L9 15M15 15H15.01M2 9C2.79565 9 3.55871 9.31607 4.12132 9.87868C4.68393 10.4413 5 11.2044 5 12C5 12.7956 4.68393 13.5587 4.12132 14.1213C3.55871 14.6839 2.79565 15 2 15V17C2 17.5304 2.21071 18.0391 2.58579 18.4142C2.96086 18.7893 3.46957 19 4 19H20C20.5304 19 21.0391 18.7893 21.4142 18.4142C21.7893 18.0391 22 17.5304 22 17V15C21.2044 15 20.4413 14.6839 19.8787 14.1213C19.3161 13.5587 19 12.7956 19 12C19 11.2044 19.3161 10.4413 19.8787 9.87868C20.4413 9.31607 21.2044 9 22 9V7C22 6.46957 21.7893 5.96086 21.4142 5.58579C21.0391 5.21071 20.5304 5 20 5H4C3.46957 5 2.96086 5.21071 2.58579 5.58579C2.21071 5.96086 2 6.46957 2 7V9Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="ticker-text">Subscribe &amp; Save 10%</span>
+    </div>
+    <div class="ticker-item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.9873 0.974609C15.3462 0.97471 15.6367 1.26608 15.6367 1.625V8.36035H22.373C22.7318 8.36052 23.0233 8.65202 23.0234 9.01074V14.9873C23.0233 15.3461 22.7318 15.6365 22.373 15.6367H15.6133V22.376C15.613 22.7345 15.3224 23.025 14.9639 23.0254H9.03516C8.67636 23.0254 8.38507 22.7347 8.38477 22.376V15.6143H1.625C1.26614 15.6143 0.974817 15.3227 0.974609 14.9639V9.03516C0.974609 8.67617 1.26601 8.38477 1.625 8.38477H8.36035V1.625C8.36035 1.26604 8.65179 0.97465 9.01074 0.974609H14.9873ZM2.27539 14.3135H9.03516C9.39386 14.3138 9.68457 14.6051 9.68457 14.9639V21.7256H14.3135V9.68555H2.27539V14.3135ZM15.6377 14.3369H21.7236V9.66113H15.6377V14.3369ZM9.66113 8.36133H14.3369V2.27539H9.66113V8.36133Z" fill="white"/></svg>
+      <span class="ticker-text">New Huel+ Loyalty Programme</span>
+    </div>
+    <div class="ticker-item">
+      <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 13.0663C14.7614 13.0663 17 10.8164 17 8.04087C17 5.26537 14.7614 3.01538 12 3.01538C9.23858 3.01538 7 5.26537 7 8.04087C7 10.8164 9.23858 13.0663 12 13.0663ZM12 13.0663C14.1217 13.0663 16.1566 13.9135 17.6569 15.4214C19.1571 16.9294 20 18.9746 20 21.1071M12 13.0663C9.87827 13.0663 7.84344 13.9135 6.34315 15.4214C4.84285 16.9294 4 18.9746 4 21.1071" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="ticker-text">Give £15, Get £15</span>
+    </div>
+    <div class="ticker-item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 18V6C14 5.46957 13.7893 4.96086 13.4142 4.58579C13.0391 4.21071 12.5304 4 12 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V17C2 17.2652 2.10536 17.5196 2.29289 17.7071C2.48043 17.8946 2.73478 18 3 18H5M5 18C5 19.1046 5.89543 20 7 20C8.10457 20 9 19.1046 9 18M5 18C5 16.8954 5.89543 16 7 16C8.10457 16 9 16.8954 9 18M15 18H9M15 18C15 19.1046 15.8954 20 17 20C18.1046 20 19 19.1046 19 18M15 18C15 16.8954 15.8954 16 17 16C18.1046 16 19 16.8954 19 18M19 18H21C21.2652 18 21.5196 17.8946 21.7071 17.7071C21.8946 17.5196 22 17.2652 22 17V13.35C21.9996 13.1231 21.922 12.903 21.78 12.726L18.3 8.376C18.2065 8.25888 18.0878 8.16428 17.9528 8.0992C17.8178 8.03412 17.6699 8.00021 17.52 8H14" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="ticker-text">Free express delivery on orders £45+</span>
+    </div>
+    <div class="ticker-item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 9H9.01M15 9L9 15M15 15H15.01M2 9C2.79565 9 3.55871 9.31607 4.12132 9.87868C4.68393 10.4413 5 11.2044 5 12C5 12.7956 4.68393 13.5587 4.12132 14.1213C3.55871 14.6839 2.79565 15 2 15V17C2 17.5304 2.21071 18.0391 2.58579 18.4142C2.96086 18.7893 3.46957 19 4 19H20C20.5304 19 21.0391 18.7893 21.4142 18.4142C21.7893 18.0391 22 17.5304 22 17V15C21.2044 15 20.4413 14.6839 19.8787 14.1213C19.3161 13.5587 19 12.7956 19 12C19 11.2044 19.3161 10.4413 19.8787 9.87868C20.4413 9.31607 21.2044 9 22 9V7C22 6.46957 21.7893 5.96086 21.4142 5.58579C21.0391 5.21071 20.5304 5 20 5H4C3.46957 5 2.96086 5.21071 2.58579 5.58579C2.21071 5.96086 2 6.46957 2 7V9Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="ticker-text">Subscribe &amp; Save 10%</span>
+    </div>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-left">
+    <button class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-logo">
+      <svg width="64" height="23" viewBox="0 0 64 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M57.6405 0H53.2973V21.8645H57.6405V0Z" fill="#0C0C10"/><path d="M51.6283 11.4832C51.3438 10.3605 50.8801 9.36004 50.2372 8.4822C49.5959 7.60474 48.7752 6.90573 47.7777 6.38535C46.7775 5.8638 45.6051 5.6038 44.2601 5.6038C43.0579 5.6038 41.961 5.81879 40.9729 6.24661C39.9846 6.67581 39.1326 7.263 38.419 8.00819C37.7077 8.75339 37.1564 9.63595 36.7683 10.6569C36.3821 11.6782 36.1878 12.7796 36.1878 13.9633C36.1878 15.1888 36.3768 16.3119 36.7533 17.3304C37.1295 18.3517 37.6662 19.229 38.358 19.9657C39.0521 20.7001 39.8971 21.2663 40.8973 21.6652C41.895 22.0614 43.0167 22.261 44.2599 22.261C46.0537 22.261 47.583 21.8527 48.846 21.0357C50.1106 20.2214 51.0475 18.8621 51.6593 16.9633H47.8385C47.6951 17.4544 47.3065 17.9192 46.6756 18.3564C46.0443 18.7966 45.2888 19.0155 44.413 19.0155C43.1894 19.0155 42.252 18.6993 41.5991 18.0673C40.9484 17.4328 40.5916 16.4142 40.5286 15.004H51.9337C52.0161 13.7785 51.9143 12.6069 51.6283 11.4832ZM40.5286 12.249C40.5502 11.9427 40.6157 11.595 40.7276 11.2075C40.8416 10.8202 41.0335 10.4527 41.3106 10.1048C41.5848 9.75858 41.9513 9.46695 42.4102 9.2323C42.8692 8.99766 43.4443 8.88014 44.139 8.88014C45.197 8.88014 45.989 9.16667 46.5082 9.73775C47.0277 10.309 47.3895 11.1466 47.5934 12.249H40.5286Z" fill="#0C0C10"/><path d="M30.7281 21.8647V19.6595H30.6358C30.0862 20.5786 29.3719 21.2397 28.4959 21.6477C27.6192 22.0563 26.7222 22.2608 25.8048 22.2608C24.6431 22.2608 23.6899 22.1076 22.946 21.8012C22.2016 21.4948 21.6157 21.0623 21.1869 20.5006C20.7597 19.9388 20.4584 19.2563 20.2852 18.4484C20.1127 17.6442 20.0255 16.7493 20.0255 15.7695V6.03301H24.3674V14.9748C24.3674 16.2804 24.5709 17.2549 24.9792 17.8995C25.3868 18.541 26.1104 18.8619 27.1496 18.8619C28.3316 18.8619 29.1886 18.5095 29.718 17.8072C30.2483 17.1019 30.513 15.945 30.513 14.3306V6.03301H34.855V21.8647H30.7281Z" fill="#0C0C10"/><path d="M4.80062 0V8.39052H13.6375V0H18.4385V21.8645H13.6375V12.4317H4.80062V21.8645H0V0H4.80062Z" fill="#0C0C10"/><path d="M62.3346 1.0565C62.5604 0.816138 62.6441 0.461647 62.5554 0.138252C62.5554 0.138252 62.4248 0.138252 62.1802 0.138252C61.9357 0.138252 61.7494 0.211985 61.6214 0.359452C61.4931 0.506918 61.4289 0.69795 61.4289 0.929547C61.4289 1.14624 61.4887 1.32388 61.6082 1.46386C61.7277 1.60384 61.8924 1.67249 62.1019 1.67249C62.3116 1.67249 62.4814 1.60001 62.6118 1.45619C62.7421 1.31236 62.8025 1.13234 62.8025 0.917791C62.8025 0.703241 62.7421 0.512756 62.6217 0.340729L62.3346 1.0565ZM63.9999 0.544305C63.9999 0.845373 63.9238 1.11482 63.7716 1.3527C63.6192 1.59062 63.4122 1.77949 63.1509 1.91947C62.8897 2.05945 62.5965 2.12944 62.2711 2.12944C61.9455 2.12944 61.649 2.05945 61.3819 1.91947C61.1147 1.77949 60.9028 1.5868 60.7462 1.34022C60.5894 1.09369 60.5112 0.820602 60.5112 0.521285C60.5112 0.245068 60.5788 -0.00866699 60.7139 -0.238526C60.849 -0.468386 61.0418 -0.651538 61.292 -0.786835C61.5422 -0.922131 61.8285 -0.98979 62.1507 -0.98979C62.5033 -0.98979 62.8133 -0.903 63.0815 -0.72942C63.3494 -0.555838 63.556 -0.313501 63.7013 0.00116873C63.8467 0.315833 63.9154 0.614399 63.9154 0.896855L63.9999 0.544305Z" fill="#0C0C10"/></svg>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link" href="#">Shop
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0c0c10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </a>
+      <a class="nav-link" href="#">Science
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0c0c10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </a>
+      <a class="nav-link" href="#">Why Huel?</a>
+      <a class="nav-link" href="#">About</a>
+      <a class="nav-link" href="#">Journal</a>
+    </nav>
+  </div>
+  <div class="nav-right">
+    <button class="nav-quiz">Take the quiz</button>
+    <div class="nav-icons">
+      <svg class="nav-icon-help" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.09 9C9.3251 8.33167 9.78915 7.76811 10.4 7.40913C11.0108 7.05016 11.7289 6.91894 12.4272 7.03871C13.1255 7.15849 13.7588 7.52152 14.2151 8.06353C14.6713 8.60553 14.9211 9.29152 14.92 10C14.92 12 11.92 13 11.92 13M12 17H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#474747" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.72"><path d="M12 13C14.7614 13 17 10.7614 17 8C17 5.23858 14.7614 3 12 3C9.23858 3 7 5.23858 7 8C7 10.7614 9.23858 13 12 13Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 21C20 18.8783 19.1571 16.8434 17.6569 15.3431C16.1566 13.8429 14.1217 13 12 13C9.87827 13 7.84344 13.8429 6.34315 15.3431C4.84285 16.8434 4 18.8783 4 21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.72"><path d="M6 2.5L3 6.3V19.6C3 20.1039 3.21071 20.5872 3.58579 20.9435C3.96086 21.2998 4.46957 21.5 5 21.5H19C19.5304 21.5 20.0391 21.2998 20.4142 20.9435C20.7893 20.5872 21 20.1039 21 19.6V6.3L18 2.5H6Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6.5H21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 10.5C16 11.2956 15.5786 12.0587 14.8284 12.6213C14.0783 13.1839 13.0609 13.5 12 13.5C10.9391 13.5 9.92172 13.1839 9.17157 12.6213C8.42143 12.0587 8 11.2956 8 10.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+    </div>
+  </div>
+</nav>
+
+
+<div class="hero">
+
+  <!-- Backgrounds -->
+  <div class="hero-bg hero-bg-0 active" id="bg-0"></div>
+
+  <div class="hero-bg hero-bg-1"        id="bg-1"></div>
+  <div class="hero-bg hero-bg-2"        id="bg-2"></div>
+  <div class="hero-bg hero-bg-3"        id="bg-3"></div>
+
+
+  <!-- Mobile image spacer -->
+  <div class="hero-spacer"></div>
+
+  <!-- Copy — value prop and CTA live here -->
+  <div class="hero-copy" id="hero-copy">
+    <div class="hero-text-block">
+      <h1 id="hero-headline">Food to fuel<br>your <em>weight goals</em></h1>
+      <p class="hero-prop" id="hero-prop">Hit your goals without giving up taste, convenience, or the nutrients your body actually needs.</p>
+    </div>
+    <button class="hero-cta" id="hero-cta">
+      <span id="cta-text">Find your balance</span>
+    </button>
+  </div>
+
+  <!-- Mission strip -->
+  <div class="mission-strip"
+       onmouseenter="pauseTimer()"
+       onmouseleave="resumeTimer()">
+
+    <div class="mission active" id="m-0" onclick="select(0)">
+      <div class="mission-timer"><div class="mission-timer-fill" id="tf-0"></div></div>
+      <div class="mission-text">
+        <div class="mission-title">Manage Weight</div>
+        <div class="mission-sub">Calorie controlled, nutritionally complete</div>
+      </div>
+    </div>
+
+    <div class="mission" id="m-1" onclick="select(1)">
+      <div class="mission-timer"><div class="mission-timer-fill" id="tf-1"></div></div>
+      <div class="mission-text">
+        <div class="mission-title">High Protein</div>
+        <div class="mission-sub">40g protein per serving</div>
+      </div>
+    </div>
+
+    <div class="mission" id="m-2" onclick="select(2)">
+      <div class="mission-timer"><div class="mission-timer-fill" id="tf-2"></div></div>
+      <div class="mission-text">
+        <div class="mission-title">Healthy Habits</div>
+        <div class="mission-sub">100+ nutrients, every meal</div>
+      </div>
+    </div>
+
+    <div class="mission" id="m-3" onclick="select(3)">
+      <div class="mission-timer"><div class="mission-timer-fill" id="tf-3"></div></div>
+      <div class="mission-text">
+        <div class="mission-title">On-the-go</div>
+        <div class="mission-sub">Ready in 60 seconds, wherever you are</div>
+      </div>
+    </div>
+
+    <!-- Mobile: full-width timer + label + prev/next (hidden on desktop) -->
+    <div class="mobile-strip-timer"><div class="mobile-strip-timer-fill" id="mobile-tf"></div></div>
+    <div class="mission-nav-row">
+      <div class="mission-nav-text">
+        <div class="mobile-mission-name" id="mobile-mission-name">Manage Weight</div>
+        <div class="mobile-mission-sub" id="mobile-mission-sub">Calorie controlled, nutritionally complete</div>
+      </div>
+      <div class="mission-nav-buttons">
+        <button class="mission-nav-btn" aria-label="Previous" onclick="selectOffset(-1)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.00016 12.6666L3.3335 7.99992M3.3335 7.99992L8.00016 3.33325M3.3335 7.99992H12.6668" stroke="white" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="mission-nav-btn" aria-label="Next" onclick="selectOffset(1)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.3335 7.99992H12.6668M12.6668 7.99992L8.00016 3.33325M12.6668 7.99992L8.00016 12.6666" stroke="white" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const DURATION = 6000;
+  const total = 4;
+  let current = 0;
+  let timer = null;
+  let paused = false;
+
+  const goals = [
+    {
+      headline: 'Food to fuel<br>your <em>weight goals</em>',
+      prop: 'Hit your goals without giving up taste, convenience, or the nutrients your body actually needs.',
+      cta:  'Find your balance'
+    },
+    {
+      headline: 'Food to fuel<br>your <em>training</em>',
+      prop: '40g of protein per serving, with 26 vitamins and minerals. Fuel your training, accelerate recovery, and keep your body performing at its best.',
+      cta:  'Fuel your training'
+    },
+    {
+      headline: 'Food to fuel<br><em>better habits</em>',
+      prop: '100+ nutrients in every meal. Stop worrying about whether you\'re eating well — make complete nutrition the effortless default, every single day.',
+      cta:  'Build a better routine'
+    },
+    {
+      headline: 'Food to fuel<br><em>life on the move</em>',
+      prop: 'Ready in 60 seconds, wherever you are. Complete nutrition that travels with you — no kitchen, no compromise, no reason to skip a meal.',
+      cta:  'Eat well, anywhere'
+    }
+  ];
+
+  function select(index) {
+    clearTimeout(timer);
+
+    // Deactivate current
+    document.getElementById('m-' + current).classList.remove('active');
+    document.getElementById('bg-' + current).classList.remove('active');
+
+    // Reset all timer fills by recloning
+    for (let i = 0; i < total; i++) {
+      const old = document.getElementById('tf-' + i);
+      const fresh = old.cloneNode(true);
+      old.parentNode.replaceChild(fresh, old);
+    }
+
+    current = index;
+
+    // Fade copy out, swap, fade back in
+    const copyEl = document.getElementById('hero-copy');
+    copyEl.classList.add('copy-fading');
+
+    setTimeout(() => {
+      document.getElementById('hero-headline').innerHTML = goals[current].headline;
+      document.getElementById('hero-prop').textContent   = goals[current].prop;
+      document.getElementById('cta-text').textContent    = goals[current].cta;
+      copyEl.classList.remove('copy-fading');
+    }, 260);
+
+    // Activate new bg + product
+    document.getElementById('m-' + current).classList.add('active');
+    document.getElementById('bg-' + current).classList.add('active');
+
+    // Restart timer fill animation
+    const fill = document.getElementById('tf-' + current);
+    fill.style.setProperty('--dur', DURATION + 'ms');
+
+    // Mobile: update shared timer + text
+    const oldMobileFill = document.getElementById('mobile-tf');
+    const freshMobileFill = oldMobileFill.cloneNode(false);
+    freshMobileFill.id = 'mobile-tf';
+    oldMobileFill.parentNode.replaceChild(freshMobileFill, oldMobileFill);
+    freshMobileFill.style.setProperty('--dur', DURATION + 'ms');
+    freshMobileFill.classList.add('animating');
+    document.getElementById('mobile-mission-name').textContent =
+      document.querySelector('#m-' + current + ' .mission-title').textContent;
+    document.getElementById('mobile-mission-sub').textContent =
+      document.querySelector('#m-' + current + ' .mission-sub').textContent;
+
+    if (!paused) {
+      timer = setTimeout(() => select((current + 1) % total), DURATION);
+    }
+  }
+
+  function selectOffset(dir) {
+    select((current + total + dir) % total);
+  }
+
+  function pauseTimer() {
+    paused = true;
+    clearTimeout(timer);
+  }
+
+  function resumeTimer() {
+    paused = false;
+    timer = setTimeout(() => select((current + 1) % total), DURATION);
+  }
+
+  select(0);
+</script>
+
+</body>
+</html>
